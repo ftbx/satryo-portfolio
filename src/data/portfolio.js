@@ -143,7 +143,6 @@ export const projects = [
     number: '01',
     name: 'SIMPEL DKT',
     filterGroup: 'systems',
-    featured: true,
     category: 'Internship · Web application',
     summary:
       'A web-based information system developed to support attendance, room operations, and employee shift scheduling at RS DKT Kediri.',
@@ -162,7 +161,6 @@ export const projects = [
     number: '02',
     name: 'BibilStock',
     filterGroup: 'systems',
-    featured: false,
     category: 'Inventory & POS · Web application',
     summary:
       'A retail stock management, point-of-sale transaction, and product clustering web application built to streamline daily store operations and sales reporting.',
@@ -181,7 +179,6 @@ export const projects = [
     number: '03',
     name: 'Personal Portfolio',
     filterGroup: 'frontend',
-    featured: false,
     category: 'Personal project · Website',
     summary:
       'A responsive portfolio engineered with React, Vite, and GSAP choreography to present my personal brand, technical stack, and selected projects.',
@@ -206,7 +203,7 @@ export const timelineItems = [
     icon: GraduationCap,
     kicker: 'EDUCATION',
     title: 'Universitas Dian Nuswantoro',
-    subtitle: 'Teknik Informatika · Semarang, Indonesia',
+    subtitle: 'Teknik Informatika · Kediri, Indonesia',
     badge: 'Academic journey',
     badgeTone: 'neutral',
     description:

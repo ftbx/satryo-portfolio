@@ -51,12 +51,12 @@ function SectionHeading({ eyebrow, title, description }) {
   )
 }
 
-function ProjectCard({ project, isVisible, isFeaturedLayout }) {
+function ProjectCard({ project, isVisible }) {
   const Icon = project.icon
 
   return (
     <article
-      className={`project-card panel ${isFeaturedLayout ? 'is-featured' : ''} ${isVisible ? '' : 'is-hidden'}`}
+      className={`project-card panel ${isVisible ? '' : 'is-hidden'}`}
       data-flip-id={`project-${project.number}`}
       aria-hidden={!isVisible}
     >
@@ -379,32 +379,33 @@ function App() {
             })
           })
 
-          // About panels & approach steps
+          // Unboxed About narrative & approach steps
           const aboutTl = gsap.timeline({
             defaults: { ease: 'power2.out' },
             scrollTrigger: {
-              trigger: '.about-grid',
+              trigger: '.about-layout',
               start: 'top 83%',
               once: true,
             },
           })
 
           aboutTl
-            .from('.about-panel', {
+            .from('.about-copy > p', {
               autoAlpha: 0,
-              y: 24,
-              duration: 0.65,
+              y: 18,
+              duration: 0.58,
+              stagger: 0.1,
               clearProps: 'transform,opacity,visibility',
             })
             .from(
               '.approach-panel',
               {
                 autoAlpha: 0,
-                y: 24,
-                duration: 0.65,
+                y: 22,
+                duration: 0.62,
                 clearProps: 'transform,opacity,visibility',
               },
-              '<0.1',
+              '<0.12',
             )
             .from(
               '.approach-step',
@@ -808,8 +809,8 @@ function App() {
             description="Curious about how systems work beneath the surface, motivated by making workflows clearer and more reliable."
           />
 
-          <div className="about-grid">
-            <div className="about-panel panel">
+          <div className="about-layout">
+            <div className="about-copy">
               <p>
                 I’m an Informatics Engineering student at Universitas Dian Nuswantoro
                 (UDINUS), Indonesia. I focus on software engineering and web development,
@@ -828,7 +829,7 @@ function App() {
               </p>
             </div>
 
-            <div className="approach-panel panel">
+            <aside className="approach-panel" aria-label="My approach to development">
               <p className="mini-label">MY APPROACH</p>
               <h3>Keep the process practical.</h3>
               <div className="approach-list">
@@ -849,7 +850,7 @@ function App() {
                   <p>Learn from real usage, iterate, and keep improving.</p>
                 </div>
               </div>
-            </div>
+            </aside>
           </div>
         </section>
 
@@ -909,13 +910,11 @@ function App() {
             {projects.map((project) => {
               const isVisible =
                 activeCategory === 'all' || project.filterGroup === activeCategory
-              const isFeaturedLayout = activeCategory === 'all' && project.featured
               return (
                 <ProjectCard
                   key={project.number}
                   project={project}
                   isVisible={isVisible}
-                  isFeaturedLayout={isFeaturedLayout}
                 />
               )
             })}
@@ -941,7 +940,7 @@ function App() {
                 y1="0"
                 x2="2"
                 y2="400"
-                stroke="rgba(4, 226, 183, 0.16)"
+                stroke="rgba(127, 179, 184, 0.2)"
                 strokeWidth="2"
               />
               <line
@@ -950,7 +949,7 @@ function App() {
                 y1="0"
                 x2="2"
                 y2="400"
-                stroke="#04E2B7"
+                stroke="#7FB3B8"
                 strokeWidth="2"
               />
             </svg>
